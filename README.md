@@ -1,21 +1,10 @@
 # LabPaws
+LabPaws (PAWS) is a revolutionary Solana-based token designed specifically for Animal Lab Technicians. It combines DeFi functionality with a comprehensive technician certification and reward system, promoting ethical research practices and animal welfare.
 
-This repo contains:
-- An Anchor (Solana) program under `programs/labpaws/`
-- A static demo website under `site/` (deployed via GitHub Pages)
+Vision
 
-## GitHub Pages deployment (automatic)
+To create a transparent, rewarding ecosystem for lab technicians while funding ethical research and animal welfare initiatives.
 
-This repo includes a GitHub Actions workflow that deploys `site/` to GitHub Pages on every push to `main`.
-
-### One-time GitHub settings
-
-In your GitHub repo:
-- Go to **Settings → Pages**
-- Under **Build and deployment**, set:
-  - **Source**: `GitHub Actions`
-
-Then push to `main`. The deployed URL will appear in the workflow run output.
 
 ## Run the site locally
 
