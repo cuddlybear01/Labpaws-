@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LabPaws</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>LabPaws</h1>
+          <p class="subtitle">Anchor (Solana) program + local demo site</p>
+        </div>
+        <div class="actions">
+          <button id="copySource" class="button">Copy source</button>
+          <a class="button buttonSecondary" href="./main-file.txt" download>Download source</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Run this website locally</h2>
+        <ol>
+          <li><code>npm install</code></li>
+          <li><code>npm run site:dev</code></li>
+          <li>Open <code>http://localhost:5173</code></li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <div class="codeHeader">
+          <h2>Program source (current)</h2>
+          <span id="status" class="status">Loading…</span>
+        </div>
+        <pre class="code"><code id="source"></code></pre>
+      </section>
+
+      <footer class="footer">
+        <p>
+          This page is intentionally simple: it gives you a “live website” wrapper for the code in
+          <code>main file</code>. Next step is to split it into a standard Anchor project layout so it
+          compiles cleanly.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
