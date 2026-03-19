@@ -1,0 +1,3 @@
+Clone and deploy
+chmod +x scripts/deploy-paws.sh
+./scripts/deploy-paws.sh

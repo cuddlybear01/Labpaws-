@@ -1,0 +1,15 @@
+## 🚀 Quick Start
+
+### Prerequisites
+
+Install Solana CLI:
+```bash
+sh -c "$(curl -sSfL https://release.solana.com/stable/install)"
+```
+
+Install Anchor:
+```bash
+cargo install --git https://github.com/coral-xyz/anchor avm --locked --force
+avm install latest
+avm use latest
+```

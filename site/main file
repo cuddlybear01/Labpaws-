@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LabPaws - Complete Code Package</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>LabPaws - Complete Code Package</h1>
+          <p class="subtitle">Browse and copy the current source bundled with this repo.</p>
+        </div>
+        <div class="actions">
+          <button id="copySource" class="button">Copy source</button>
+          <a class="button buttonSecondary" href="./main-file.txt" download>Download source</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Program source (current)</h2>
+        <p id="status" class="status">Loading…</p>
+        <pre class="code"><code id="source"></code></pre>
+      </section>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const sourceEl = document.getElementById("source");
+      const copyBtn = document.getElementById("copySource");
+
+      async function loadSource() {
+        try {
+          const res = await fetch("./main-file.txt", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          sourceEl.textContent = text;
+          statusEl.textContent = `Loaded ${text.length.toLocaleString()} chars`;
+        } catch (e) {
+          statusEl.textContent = "Failed to load source";
+          sourceEl.textContent = String(e?.message ?? e);
+        }
+      }
+
+      copyBtn?.addEventListener("click", async () => {
+        const text = sourceEl?.textContent ?? "";
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "Copied";
+          window.setTimeout(() => (copyBtn.textContent = "Copy source"), 1000);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+          window.setTimeout(() => (copyBtn.textContent = "Copy source"), 1200);
+        }
+      });
+
+      loadSource();
+    </script>
+  </body>
+</html>
