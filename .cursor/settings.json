@@ -2,6 +2,12 @@
   "plugins": {
     "render": {
       "enabled": true
+    },
+    "slack": {
+      "enabled": true
+    },
+    "phantom-connect": {
+      "enabled": true
     }
   }
 }
